@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Food Ordering System</title>
+    <link href="css/index.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Campus Food Ordering System</h1>
+            <nav aria-label="Primary">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </header>
+
+        <div class="user-status">
+            <p id="guest-message">Welcome! Please <a href="login.html">login</a> or <a href="signup.html">sign up</a> to order food.</p>
+            <div id="welcome-message" class="welcome-message">
+                Welcome back, <span id="user-name">User</span>! <a href="menu.html">Order now</a> or <a href="#" id="logout-link">Logout</a>
+            </div>
+        </div>
+
+        <main>
+            <div class="hero">
+                <h2>Delicious Food Delivered to Your Doorstep</h2>
+                <p>Order from campus cafeterias and get your favorite meals delivered directly to your hostel or classroom.</p>
+                <a href="menu.html" class="cta-button">Browse Menu →</a>
+            </div>
+
+            <section class="features">
+                <h2>Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🍕</div>
+                        <h3>Wide Selection</h3>
+                        <p>Choose from various cuisines and meals from different campus cafeterias.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Fast Delivery</h3>
+                        <p>Get your food delivered within 30-45 minutes to any location on campus.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Student Discounts</h3>
+                        <p>Enjoy exclusive student discounts and special offers on every order.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Easy Tracking</h3>
+                        <p>Track your order in real-time from preparation to delivery.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Sign Up</h3>
+                        <p>Create your student account with your campus details</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Browse Menu</h3>
+                        <p>Choose from various cafeterias and food items</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Place Order</h3>
+                        <p>Add items to cart and place your order</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Enjoy Food</h3>
+                        <p>Track and receive your delicious meal</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Campus Food Ordering System © 2025 | Academic City University</p>
+            <p>CS3139 Web Technologies Project - Question 3</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            const guestMessage = document.getElementById('guest-message');
+            const welcomeMessage = document.getElementById('welcome-message');
+            
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    document.getElementById('user-name').textContent = userData.name || userData.email;
+                    guestMessage.style.display = 'none';
+                    welcomeMessage.style.display = 'block';
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+            
+            document.getElementById('logout-link')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('user');
+                localStorage.removeItem('authToken');
+                alert('Logged out successfully!');
+                window.location.reload();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Campus Food Ordering</title>
+    <link href="css/form.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Campus Food Ordering System</h1>
+            <nav aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Student Login</h2>
+            <p>Enter your credentials to access your account</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                </div>
+
+                <p class="signup-link">
+                    Don't have an account? <a href="signup.html">Sign up here</a>
+                </p>
+            </form>
+        </main>
+
+        <footer>
+            <p>Campus Food Ordering System © 2025 | Academic City University</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('remember').checked;
+            
+            // Basic validation
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // Prepare login data
+            const loginData = {
+                email: email,
+                password: password
+            };
+            
+            try {
+                // Send login request to backend
+                const response = await fetch('https://your-backend.onrender.com/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(loginData)
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Store token/user data
+                    if (data.token) {
+                        localStorage.setItem('authToken', data.token);
+                    }
+                    if (data.user) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    }
+                    if (rememberMe) {
+                        localStorage.setItem('rememberEmail', email);
+                    }
+                    
+                    // Redirect to menu page
+                    window.location.href = 'menu.html';
+                } else {
+                    const error = await response.json();
+                    alert(`Login failed: ${error.message || 'Invalid credentials'}`);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Login failed. Please try again.');
+            }
+        });
+        
+        // Auto-fill email if remembered
+        document.addEventListener('DOMContentLoaded', function() {
+            const rememberedEmail = localStorage.getItem('rememberEmail');
+            if (rememberedEmail) {
+                document.getElementById('email').value = rememberedEmail;
+                document.getElementById('remember').checked = true;
+            }
+            
+            // Check if already logged in
+            const user = localStorage.getItem('user');
+            if (user) {
+                window.location.href = 'menu.html';
+            }
+        });
+    </script>
+</body>
+</html>

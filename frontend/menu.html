@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Campus Food Ordering</title>
+    <link href="css/menu.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Campus Food Ordering System</h1>
+            <nav aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="menu.html" aria-current="page">Menu</a>
+                <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+                <a href="orders.html">My Orders</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="user-info">
+                <p id="user-greeting">Welcome! Browse our menu and order your favorite meals.</p>
+            </div>
+
+            <div class="menu-controls">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search food items...">
+                    <button id="search-btn">Search</button>
+                </div>
+                
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="breakfast">Breakfast</button>
+                    <button class="category-btn" data-category="lunch">Lunch</button>
+                    <button class="category-btn" data-category="dinner">Dinner</button>
+                    <button class="category-btn" data-category="snacks">Snacks & Drinks</button>
+                </div>
+            </div>
+
+            <section class="menu-section">
+                <h2>Available Food Items</h2>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Menu items will be loaded here by JavaScript -->
+                </div>
+            </section>
+
+            <div class="cafeteria-info">
+                <h3>Our Cafeterias</h3>
+                <div class="cafeteria-list">
+                    <div class="cafeteria">
+                        <h4>Main Cafeteria</h4>
+                        <p>Open: 7:00 AM - 9:00 PM</p>
+                        <p>Location: Student Center</p>
+                    </div>
+                    <div class="cafeteria">
+                        <h4>Engineering Block Cafe</h4>
+                        <p>Open: 8:00 AM - 8:00 PM</p>
+                        <p>Location: Engineering Block</p>
+                    </div>
+                    <div class="cafeteria">
+                        <h4>Library Cafe</h4>
+                        <p>Open: 9:00 AM - 10:00 PM</p>
+                        <p>Location: Library Ground Floor</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Campus Food Ordering System © 2025 | Academic City University</p>
+            <p>CS3139 Web Technologies Project - Question 3</p>
+        </footer>
+    </div>
+
+    <script>
+        // Menu data
+        const menuItems = [
+            {
+                id: 1,
+                name: "Jollof Rice with Chicken",
+                description: "Traditional Ghanaian jollof rice served with grilled chicken and salad",
+                price: 35.00,
+                category: "lunch",
+                image: "🍛",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            },
+            {
+                id: 2,
+                name: "Waakye",
+                description: "Rice and beans served with spaghetti, gari, and fried fish",
+                price: 30.00,
+                category: "lunch",
+                image: "🍚",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            },
+            {
+                id: 3,
+                name: "Fried Rice with Chicken",
+                description: "Chinese-style fried rice with chicken and mixed vegetables",
+                price: 32.00,
+                category: "lunch",
+                image: "🍲",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            },
+            {
+                id: 4,
+                name: "Banku with Tilapia",
+                description: "Fermented corn dough served with grilled tilapia and pepper sauce",
+                price: 40.00,
+                category: "dinner",
+                image: "🐟",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            },
+            {
+                id: 5,
+                name: "Fufu with Goat Soup",
+                description: "Pounded cassava and plantain with goat light soup",
+                price: 38.00,
+                category: "dinner",
+                image: "🥣",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            },
+            {
+                id: 6,
+                name: "Yam with Egg Stew",
+                description: "Boiled yam served with vegetable egg stew",
+                price: 25.00,
+                category: "breakfast",
+                image: "🥚",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            },
+            {
+                id: 7,
+                name: "Tea and Bread",
+                description: "Hot tea with toasted bread and margarine",
+                price: 12.00,
+                category: "breakfast",
+                image: "☕",
+                available: true,
+                cafeteria: "Library Cafe"
+            },
+            {
+                id: 8,
+                name: "Porridge",
+                description: "Hausa koko (millet porridge) with koose",
+                price: 15.00,
+                category: "breakfast",
+                image: "🥣",
+                available: true,
+                cafeteria: "Library Cafe"
+            },
+            {
+                id: 9,
+                name: "Cheeseburger",
+                description: "Beef patty with cheese, lettuce, tomato, and special sauce",
+                price: 25.00,
+                category: "snacks",
+                image: "🍔",
+                available: true,
+                cafeteria: "Engineering Block Cafe"
+            },
+            {
+                id: 10,
+                name: "Chicken Pizza",
+                description: "12-inch pizza with chicken, cheese, and vegetables",
+                price: 40.00,
+                category: "snacks",
+                image: "🍕",
+                available: true,
+                cafeteria: "Engineering Block Cafe"
+            },
+            {
+                id: 11,
+                name: "French Fries",
+                description: "Crispy potato fries with ketchup",
+                price: 15.00,
+                category: "snacks",
+                image: "🍟",
+                available: true,
+                cafeteria: "Engineering Block Cafe"
+            },
+            {
+                id: 12,
+                name: "Fried Chicken",
+                description: "Crispy fried chicken pieces with dipping sauce",
+                price: 28.00,
+                category: "snacks",
+                image: "🍗",
+                available: true,
+                cafeteria: "Engineering Block Cafe"
+            },
+            {
+                id: 13,
+                name: "Fresh Juice",
+                description: "Freshly squeezed orange or pineapple juice",
+                price: 10.00,
+                category: "snacks",
+                image: "🧃",
+                available: true,
+                cafeteria: "Library Cafe"
+            },
+            {
+                id: 14,
+                name: "Mineral Water",
+                description: "500ml bottled water",
+                price: 5.00,
+                category: "snacks",
+                image: "💧",
+                available: true,
+                cafeteria: "All Cafeterias"
+            },
+            {
+                id: 15,
+                name: "Vegetable Salad",
+                description: "Fresh mixed vegetables with dressing",
+                price: 18.00,
+                category: "lunch",
+                image: "🥗",
+                available: true,
+                cafeteria: "Main Cafeteria"
+            }
+        ];
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update user greeting
+            const user = localStorage.getItem('user');
+            const greetingElement = document.getElementById('user-greeting');
+            
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    greetingElement.textContent = `Welcome ${userData.name || userData.email}! Browse our menu and order your favorite meals.`;
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+
+            // Display menu items
+            displayMenuItems(menuItems);
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Setup category filter
+            setupCategoryFilter();
+            
+            // Setup search
+            setupSearch();
+        });
+
+        function displayMenuItems(items) {
+            const menuGrid = document.getElementById('menu-grid');
+            menuGrid.innerHTML = '';
+            
+            if (items.length === 0) {
+                menuGrid.innerHTML = '<p class="no-items">No food items found.</p>';
+                return;
+            }
+            
+            items.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.innerHTML = `
+                    <div class="menu-item-image">${item.image}</div>
+                    <div class="menu-item-info">
+                        <h3>${item.name}</h3>
+                        <p class="menu-item-description">${item.description}</p>
+                        <div class="menu-item-details">
+                            <span class="menu-item-price">GH₵ ${item.price.toFixed(2)}</span>
+                            <span class="menu-item-category">${item.category}</span>
+                            <span class="menu-item-cafeteria">${item.cafeteria}</span>
+                        </div>
+                        <button class="add-to-cart-btn" data-id="${item.id}">
+                            ${item.available ? 'Add to Cart' : 'Out of Stock'}
+                        </button>
+                    </div>
+                `;
+                menuGrid.appendChild(menuItem);
+            });
+            
+            // Add event listeners to cart buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    addToCart(itemId);
+                });
+            });
+        }
+
+        function addToCart(itemId) {
+            // Check if user is logged in
+            const user = localStorage.getItem('user');
+            if (!user) {
+                alert('Please login first to add items to cart!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const item = menuItems.find(i => i.id === itemId);
+            
+            if (!item) {
+                alert('Item not found!');
+                return;
+            }
+            
+            if (!item.available) {
+                alert('Sorry, this item is currently out of stock!');
+                return;
+            }
+            
+            // Check if item already in cart
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Show confirmation
+            alert(`${item.name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+        }
+
+        function setupCategoryFilter() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    if (category === 'all') {
+                        displayMenuItems(menuItems);
+                    } else {
+                        const filteredItems = menuItems.filter(item => item.category === category);
+                        displayMenuItems(filteredItems);
+                    }
+                });
+            });
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                
+                if (searchTerm === '') {
+                    const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+                    if (activeCategory === 'all') {
+                        displayMenuItems(menuItems);
+                    } else {
+                        const filteredItems = menuItems.filter(item => item.category === activeCategory);
+                        displayMenuItems(filteredItems);
+                    }
+                    return;
+                }
+                
+                const searchResults = menuItems.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm) ||
+                    item.cafeteria.toLowerCase().includes(searchTerm)
+                );
+                
+                displayMenuItems(searchResults);
+            }
+        }
+    </script>
+</body>
+</html>

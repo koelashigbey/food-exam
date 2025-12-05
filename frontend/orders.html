@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Campus Food Ordering</title>
+    <link href="css/orders.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Campus Food Ordering System</h1>
+            <nav aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+                <a href="orders.html" aria-current="page">My Orders</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>My Orders</h2>
+            
+            <div class="user-info">
+                <p id="user-orders-info">View your order history and track current orders</p>
+            </div>
+
+            <div id="orders-empty" class="empty-orders">
+                <p>You haven't placed any orders yet</p>
+                <a href="menu.html" class="cta-button">Browse Menu</a>
+            </div>
+
+            <div id="orders-content" class="orders-content">
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Campus Food Ordering System © 2025 | Academic City University</p>
+            <p>CS3139 Web Technologies Project - Question 3</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update cart count
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+            
+            // Update user info
+            const user = JSON.parse(localStorage.getItem('user')) || {};
+            if (user.name || user.email) {
+                document.getElementById('user-orders-info').textContent = 
+                    `Welcome back, ${user.name || user.email}! Here are your orders.`;
+            }
+            
+            // Load orders
+            loadOrders();
+        });
+
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const ordersList = document.getElementById('orders-list');
+            const emptyOrdersDiv = document.getElementById('orders-empty');
+            const ordersContentDiv = document.getElementById('orders-content');
+            
+            if (orders.length === 0) {
+                emptyOrdersDiv.style.display = 'block';
+                ordersContentDiv.style.display = 'none';
+                return;
+            }
+            
+            emptyOrdersDiv.style.display = 'none';
+            ordersContentDiv.style.display = 'block';
+            ordersList.innerHTML = '';
+            
+            // Sort orders by date (newest first)
+            orders.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            orders.forEach(order => {
+                const orderElement = document.createElement('div');
+                orderElement.className = 'order-card';
+                orderElement.innerHTML = `
+                    <div class="order-header">
+                        <div>
+                            <h3>Order #${order.id}</h3>
+                            <p class="order-date">${order.date}</p>
+                        </div>
+                        <div class="order-status ${order.status.toLowerCase()}">${order.status}</div>
+                    </div>
+                    
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span class="item-name">${item.name} × ${item.quantity}</span>
+                                <span class="item-price">GH₵ ${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="order-footer">
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span>GH₵ ${order.total.toFixed(2)}</span>
+                        </div>
+                        <div class="order-address">
+                            Deliver to: ${order.deliveryAddress}
+                        </div>
+                    </div>
+                `;
+                ordersList.appendChild(orderElement);
+            });
+        }
+    </script>
+</body>
+</html>

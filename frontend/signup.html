@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Campus Food Ordering</title>
+    <link href="css/form.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Campus Food Ordering System</h1>
+            <nav aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Create Student Account</h2>
+            <p>Sign up to order food from campus cafeterias</p>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-id">Student ID *</label>
+                    <input type="text" id="student-id" name="student-id" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="room-number">Room Number *</label>
+                    <input type="text" id="room-number" name="room-number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password *</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+
+                <p class="login-link">
+                    Already have an account? <a href="login.html">Login here</a>
+                </p>
+            </form>
+        </main>
+
+        <footer>
+            <p>Campus Food Ordering System © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const studentId = document.getElementById('student-id').value;
+            const roomNumber = document.getElementById('room-number').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Basic validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            // Prepare data for backend
+            const userData = {
+                name: name,
+                email: email,
+                studentId: studentId,
+                roomNumber: roomNumber,
+                password: password
+            };
+            
+            try {
+                // Send to backend API
+                const response = await fetch('https://your-backend.onrender.com/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+                
+                if (response.ok) {
+                    alert('Account created successfully!');
+                    window.location.href = 'login.html';
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.message || 'Registration failed'}`);
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                alert('Registration failed. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
